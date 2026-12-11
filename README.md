@@ -1,4 +1,4 @@
-# 四六级估分手记
+# 考后有信 · 四六级估分
 
 免费的英语四级（CET-4）和六级（CET-6）笔试估分工具。输入听力、阅读的答对题数，以及作文和翻译的自评分，就能查看预估总分、分项得分和换档范围，并生成一张成绩卡。
 
@@ -11,6 +11,18 @@ python -m http.server 8000
 ```
 
 页面在本地完成分数计算和卡片图片生成，无需安装 JavaScript 依赖。保存到相册和带图写笔记由支持这些能力的小红书客户端提供。
+
+## B 站 Toy 版
+
+下载 [Toy 上传包](https://github.com/2126431683a-netizen/cet-score-journal/releases/tag/toy-v1.0.0)，将 ZIP 直接上传到 B 站 Toy 创作后台。这个版本可免费查看估分与换档范围，并下载四款成绩卡。若容器限制下载，可在成绩卡预览页长按图片或截屏留存。
+
+在仓库根目录运行下面的命令，即可重新构建上传包。只需要 Python 3。
+
+```bash
+python toy/build.py dist/cet-score-journal-bilibili-toy.zip
+```
+
+本地预览可将 ZIP 解压并通过静态服务器打开根目录的 `index.html`。B 站版与原版共用估分表、难度逻辑和成绩卡模板。
 
 ## 输入与估分
 
@@ -26,6 +38,7 @@ python -m http.server 8000
 
 - `index.html` 和 `style.css` 提供界面与样式。
 - `app.js` 包含分值对照、试卷难度和估分逻辑。
-- `poster.js` 和 `art/` 用于生成星鲸、山鹿、晨隼和灯狐成绩卡。
+- `cards/star.js`、`cards/high.js`、`cards/close.js` 和 `cards/low.js` 分别定义四种卡面的布局。每个模板读取同一份估分结果，自动填入考试级别、总分、换档范围、分项和寄语。
+- `cards/renderer.js` 负责 PNG 渲染，`art/` 存放插画，`poster.js` 负责预览和分享。
 
-当前源码对应小红书小工具的 1.0.3 版。欢迎通过 Issues 提交试算反馈，附上考试级别、题数、自评小分以及所选卷名或难度。
+欢迎通过 Issues 提交试算反馈，附上考试级别、题数、自评小分以及所选卷名或难度。

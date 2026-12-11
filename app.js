@@ -54,10 +54,6 @@ let active = "listen";
 let assessing = "listen";
 let answers = [];
 let lastSnapshot;
-const descriptions = {
-  listen:["语速平稳，多数答案能从原话里听出来。","语速自然，需要跟上转折并识别同义表达。","连读较多、信息密集，需要排除干扰并推断。"],
-  read:["关键词醒目，多数题能直接定位原句。","需要识别改写，并联系相邻句子判断。","定位线索分散，多个选项相近，需要跨段推断。"]
-};
 const questions = {
   listen:[
     ["整体语速和连读程度？",["慢且清晰","略有连读","自然连读","快且连读多"]],
@@ -158,7 +154,6 @@ function estimateSection(key, raw) {
   return {score:[min,mid,max][draft.level[key]],min,max};
 }
 const target = 425;
-const cardNames = {star:"星河有信",high:"青山来贺",close:"一线晨光",low:"慢慢有春"};
 function resultFeedback(total, low, high) {
   const near = total >= 415 && total <= 435;
   const crosses = low < target && high >= target;
@@ -167,11 +162,11 @@ function resultFeedback(total, low, high) {
     let title = "风已转向，天正在亮。";
     if (total === target) title = "恰好 425，晨光落在翅尖。";
     else if (total > target) title = "估分越过了 425，先为自己高兴。";
-    return {tone:"close",mark:"☆",reason,title,text:"晨隼在风里多停了一会儿。分数揭晓之前，你也可以从容等一场天亮。"};
+    return {tone:"close",reason,title,text:"晨隼在风里多停了一会儿。分数揭晓之前，你也可以从容等一场天亮。"};
   }
-  if (total >= 550) return {tone:"star",mark:"✦",reason:"估分达到 550 分",title:"恭喜，今夜星河为你回信。",text:"把这片星光收下吧。你曾一遍遍听懂的句子，如今像星鲸背上的光，连成了一条银河。"};
-  if (total > 435) return {tone:"high",mark:"✓",reason:"估分高于 435、低于 550 分",title:"恭喜，山的这一程，你走到了。",text:"山鹿在松影尽头停下，等你看一眼来路。原来走过的每一步，都算数。"};
-  return {tone:"low",mark:"♡",reason:"估分低于 415，换档也未到 425",title:"慢一点，林间还有一盏灯。",text:"小狐把灯留在岔路口。今天先歇一歇，下次多听懂一句，就再往前走一步。"};
+  if (total >= 550) return {tone:"star",reason:"估分达到 550 分",title:"恭喜，今夜星河为你回信。",text:"把这片星光收下吧。你曾一遍遍听懂的句子，如今像星鲸背上的光，连成了一条银河。"};
+  if (total > 435) return {tone:"high",reason:"估分高于 435、低于 550 分",title:"恭喜，山的这一程，你走到了。",text:"山鹿在松影尽头停下，等你看一眼来路。原来走过的每一步，都算数。"};
+  return {tone:"low",reason:"估分低于 415，换档也未到 425",title:"慢一点，林间还有一盏灯。",text:"小狐把灯留在岔路口。今天先歇一歇，下次多听懂一句，就再往前走一步。"};
 }
 function updateFeedback(complete,total,minimum,maximum) {
   const box = byId("feedback");
@@ -179,14 +174,12 @@ function updateFeedback(complete,total,minimum,maximum) {
   if (!complete) return;
   const message = resultFeedback(Number(fmt(total)),Number(fmt(minimum)),Number(fmt(maximum)));
   box.dataset.tone = message.tone;
-  byId("feedback-mark").textContent = message.mark;
   byId("feedback-title").textContent = message.title;
   const gap = Number(fmt(total - target));
   let distance = "估分刚好到 425。";
   if (gap > 0) distance = "估分超过 425 目标 " + fmt(gap) + " 分。";
   if (gap < 0) distance = "离 425 目标还差 " + fmt(-gap) + " 分。";
-  const closings = {star:"这一程，值得庆祝。",high:"回头看看，走过的路已经很长。",close:"留一点余地，等正式成绩揭晓。",low:"先给自己一点休息的时间。"};
-  byId("feedback-text").textContent = distance + closings[message.tone];
+  byId("feedback-text").textContent = distance;
 }
 function update() {
   let filled = 0, total = 0, minimum = 0, maximum = 0;
@@ -200,9 +193,6 @@ function update() {
       group.hidden = exact;
       byId("guide-" + key).hidden = exact;
       syncButtons(group,draft.level[key]);
-      const note = exact ? "按「" + draft.papers[key] + "」卷的原表赋分。" :
-        (draft.quiz[key] ? "小测建议 · " : "") + descriptions[key][draft.level[key]];
-      byId(key + "-note").textContent = note;
     }
     let raw = 0, count = 0;
     for (const item of items) {
@@ -225,14 +215,13 @@ function update() {
   }
   const complete = !firstMissing;
   const result = complete ? fmt(total) : "—";
-  const progress = "已填 " + filled + " / 7 项";
   byId("total").textContent = result;
-  byId("progress").textContent = progress;
-  byId("mobile-value").textContent = result;
-  byId("mobile-note").textContent = complete ? "查看分项" : progress;
+  byId("progress").textContent = filled + " / 7";
+  byId("entry-progress").value = filled;
+  byId("score-hint").hidden = !complete;
   byId("score-hint").textContent = complete
     ? (fmt(minimum) === fmt(maximum) ? "参考目标 425 分" : "换档参考 " + fmt(minimum) + "–" + fmt(maximum) + " 分")
-    : "填完三项，即可估总分、生成成绩卡。";
+    : "";
   updateFeedback(complete,total,minimum,maximum);
   byId("make-card").hidden = !complete;
   lastSnapshot = {firstMissing,parts,total:result,name:exams[exam].name,code:exam==="cet4"?"CET-4":"CET-6",min:fmt(minimum),max:fmt(maximum),message:complete?resultFeedback(Number(result),Number(fmt(minimum)),Number(fmt(maximum))):null};
@@ -353,11 +342,4 @@ byId("open-table").addEventListener("click",() => {
 });
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog.querySelector(".close").addEventListener("click",() => dialog.close());
-}
-byId("mobile-summary").addEventListener("click",showScore);
-if ("IntersectionObserver" in window) {
-const observer = new IntersectionObserver(([entry]) => {
-  byId("mobile-summary").hidden = entry.isIntersecting || entry.boundingClientRect.top >= 0;
-});
-observer.observe(byId("scorecard"));
 }

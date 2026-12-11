@@ -1,0 +1,50 @@
+.wrap {
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+  padding-top: max(8px, env(safe-area-inset-top));
+}
+
+.card-buttons .cta {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+}
+
+.card-buttons a:focus-visible {
+  outline: 2px solid #317052;
+  outline-offset: 2px;
+}
+
+.card-mat img {
+  -webkit-touch-callout: default;
+  max-height: 51vh;
+  max-height: 51dvh;
+}
+
+dialog {
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top));
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 749px) {
+  .brand-mark { width: 34px; height: 34px }
+  .brand h1 { font-size: 20px }
+  .intro { margin: 7px 0 9px; padding: 7px 0 0 }
+  .intro h2 { font-size: 27px }
+  .exam-switch { margin-top: 8px }
+  .quick-rules { padding-block: 6px; margin-bottom: 9px }
+  .input-card { padding: 9px 10px 10px }
+  .panel { padding-top: 8px }
+  .fields { margin-top: 6px }
+  .field { padding-block: 4px }
+}
+
+@media (max-height: 550px) {
+  .scorecard { position: static }
+  .wrap { padding-bottom: max(15px, env(safe-area-inset-bottom)) }
+}
+
+@media (min-width: 750px) and (min-height: 551px) {
+  .wrap { padding-inline: 24px }
+}
