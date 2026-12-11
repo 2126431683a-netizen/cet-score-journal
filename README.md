@@ -12,6 +12,18 @@ python -m http.server 8000
 
 页面在本地完成分数计算和卡片图片生成，无需安装 JavaScript 依赖。保存到相册和带图写笔记由支持这些能力的小红书客户端提供。
 
+## 小红书小工具版
+
+下载 [小红书上传包](https://github.com/2126431683a-netizen/cet-score-journal/releases/tag/xiaohongshu-v1.1.0)，将 ZIP 上传至小红书创作服务平台的小工具管理页。首页直接列出听力和阅读计分规则，成绩卡在需要时生成。支持相册保存和带图打开笔记编辑器的客户端会显示对应按钮。
+
+在仓库根目录用 Python 3 重新构建同款离线包。
+
+```bash
+python xhs/build.py dist/cet-score-journal-xiaohongshu.zip
+```
+
+发布前请用创作服务平台模拟器验证一次估分、生成成绩卡和原生按钮，再分别用 Android 和 iOS 真机扫码验证。网页可查看估分和成绩卡预览，原生保存和笔记编辑由小红书容器提供。
+
 ## B 站 Toy 版
 
 下载 [Toy 上传包](https://github.com/2126431683a-netizen/cet-score-journal/releases/tag/toy-v1.0.0)，将 ZIP 直接上传到 B 站 Toy 创作后台。这个版本可免费查看估分与换档范围，并下载四款成绩卡。若容器限制下载，可在成绩卡预览页长按图片或截屏留存。

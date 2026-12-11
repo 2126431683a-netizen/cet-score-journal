@@ -1,0 +1,16 @@
+.quick-rules p span { min-width: 0 }
+
+.card-mat img { max-height: 51vh }
+
+@media (max-width: 420px) {
+  .brand-mark { width: 35px; height: 35px }
+  .intro { margin-top: 8px; padding: 7px 0 5px }
+  .intro h2 { font-size: 27px }
+  .exam-switch { margin-top: 8px }
+  .quick-rules { padding-top: 6px; padding-bottom: 6px }
+}
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .wrap { padding-bottom: calc(30px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom))) }
+  .dialog-body { padding-bottom: calc(17px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom))) }
+}
